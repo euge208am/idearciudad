@@ -3,151 +3,436 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Desprotección de los hogares inquilinos · Idear Ciudad</title>
 <meta name="description" content="Casi uno de cada cuatro hogares de San Martín alquila. Contratos más cortos, aumentos más frecuentes y alquileres que absorben el ingreso. Los datos del problema.">
+<title>Desprotección de los hogares inquilinos · Idear Ciudad</title>
 <link rel="icon" href="../../assets/isotipo.svg">
-<link rel="stylesheet" href="../../revista.css">
-<link rel="stylesheet" href="../../problema.css">
-<link rel="stylesheet" href="../../problema-color.css">
-<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--blue:#2a4b9b;--cream:#fdf9ec;--ink:#494848;--bord:#680f39;--lila:#7482c0;--lilad:#5766a6;--pink:#f2d6e9;--yel:#f2efbb;--pad:clamp(1.25rem,6vw,6.5rem);--f:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.kick{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.num{font-weight:300;letter-spacing:-.06em;line-height:.82;font-variant-numeric:tabular-nums}
+.sec{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(4.2rem,11vh,7.5rem) var(--pad) clamp(2rem,6vh,4.5rem);overflow:hidden}
+.wrap{width:100%;max-width:84rem;margin:0 auto}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.in .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* barra */
+.top{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--pad);mix-blend-mode:normal;pointer-events:none}
+.top a{pointer-events:auto}
+.top img{width:1.5rem;display:block;filter:brightness(0) saturate(100%) invert(26%) sepia(60%) saturate(2200%) hue-rotate(205deg)}
+.top .lab{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:var(--cream);padding:.45rem .8rem;border-radius:2rem}
+
+/* portada */
+.hero{background:var(--pink);min-height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-top:clamp(4.5rem,10vh,6.5rem);padding-bottom:clamp(1.2rem,4vh,3rem)}
+.hero .big{font-size:clamp(4.5rem,min(21vw,31vh),21rem);color:var(--bord);display:flex;align-items:baseline;gap:.08em;margin-left:-.04em}
+.hero .big small{font-size:.28em;letter-spacing:-.03em;font-weight:300;color:var(--blue)}
+.houses{display:flex;gap:clamp(.5rem,1.4vw,1.2rem);margin:clamp(.6rem,2vh,1.4rem) 0 0}
+.houses svg{width:clamp(2.4rem,min(6vw,9vh),5.4rem);height:auto;overflow:visible}
+.houses svg{--hf:none;--hs:var(--bord);--df:var(--bord)}
+.houses svg.on{--hf:var(--bord);--df:var(--pink)}
+.hero h1{font-weight:300;font-size:clamp(2rem,min(4.6vw,7.4vh),4.6rem);line-height:.98;letter-spacing:-.05em;color:var(--blue);margin:clamp(.6rem,2vh,1.2rem) 0 clamp(.7rem,2vh,1.3rem)}
+.hero h1 em{font-style:normal;color:var(--bord)}
+.hero .sum{font-weight:300;font-size:clamp(1rem,min(1.4vw,2.5vh),1.35rem);line-height:1.34;max-width:34ch;color:var(--ink)}
+.photo{position:relative;margin:0 0 0 auto;width:100%;max-width:min(30rem,calc(56vh*.8))}
+.photo::before{content:"";position:absolute;right:-1rem;bottom:-1rem;width:70%;height:70%;background:var(--yel)}
+.photo img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:url(#duo)}
+.photo figcaption{position:relative;margin-top:.7rem;font-size:.7rem;line-height:1.35}
+.def{margin-top:clamp(1.2rem,3.4vh,2rem);background:var(--bord);color:var(--cream);padding:clamp(.8rem,2vh,1.3rem) 1.5rem;font-weight:300;font-size:clamp(.95rem,2.3vh,1.2rem);line-height:1.25;letter-spacing:-.02em}
+.def b{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+
+/* cinta */
+.tick{background:var(--blue);color:var(--cream);overflow:hidden;white-space:nowrap;padding:1rem 0}
+.tick div{display:inline-flex;gap:3rem;animation:tk 46s linear infinite;font-weight:300;font-size:clamp(1.3rem,2.4vw,2.2rem);letter-spacing:-.03em}
+.tick span::after{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--pink);margin-left:3rem}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none}}
+
+/* ventanas */
+.win{background:var(--blue);color:var(--cream)}
+.win .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,6rem);align-items:center}
+.win .kick{color:var(--yel)}
+.win h2{font-weight:300;font-size:clamp(2rem,min(4.2vw,7vh),4.4rem);line-height:1;letter-spacing:-.045em;margin:1rem 0 1.4rem}
+.win h2 em{font-style:normal;color:var(--yel)}
+.win p{font-size:clamp(.98rem,2.3vh,1.1rem);line-height:1.42;max-width:38ch}
+.win .fig{font-size:clamp(3.4rem,min(9vw,16vh),8rem);color:var(--yel);margin:clamp(.8rem,2.6vh,1.6rem) 0 .4rem}
+.facade{background:#243f85;padding:clamp(.8rem,1.6vw,1.4rem);border-radius:.4rem .4rem 0 0;position:relative}
+.facade::before{content:"";position:absolute;left:0;right:0;top:-.8rem;height:.8rem;background:#1d3470;border-radius:.4rem .4rem 0 0}
+.wg{display:grid;grid-template-columns:repeat(23,1fr);gap:clamp(.18rem,.45vw,.4rem)}
+.wg i{display:block;aspect-ratio:3/4;background:#1d3470;border-radius:2px;transition:background .35s,transform .35s}
+.in .wg i.l{background:var(--yel);transition-delay:calc(var(--k)*28ms + .3s)}
+.in .wg i.p{background:var(--pink);opacity:.7;transition-delay:calc(var(--k)*28ms + .3s)}
+.fnote{margin-top:.8rem;font-size:.8rem;display:flex;gap:1.4rem;flex-wrap:wrap}
+.fnote span::before{content:"";display:inline-block;width:.7rem;height:.9rem;margin-right:.45rem;vertical-align:-.1rem;background:#1d3470;border-radius:2px}
+.fnote span.y::before{background:var(--yel)}
+
+/* comparación */
+.cmp{background:var(--lilad);color:var(--cream)}
+.cmp .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,6rem);align-items:center}
+.cmp h2{font-weight:300;font-size:clamp(2rem,min(4vw,6.6vh),4.2rem);line-height:1;letter-spacing:-.045em;margin:1rem 0 1.2rem}
+.cmp p{font-size:1.1rem;line-height:1.42;max-width:38ch}
+.cmp .kick{color:var(--pink)}
+.bars{display:grid;gap:1rem}
+.bars .r{display:grid;grid-template-columns:minmax(7rem,11rem) 1fr 4.5rem;gap:1rem;align-items:center}
+.bars .r span{font-size:1rem;line-height:1.15}
+.bars .t{height:2.6rem;background:rgba(253,249,236,.14)}
+.bars .t i{display:block;height:100%;width:0;background:var(--cream);transition:width 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.in .bars .t i{width:var(--w)}
+.bars .r.me .t i{background:var(--yel)}
+.bars b{font-weight:300;font-size:1.7rem;letter-spacing:-.04em;text-align:right}
+.bars .r.me b,.bars .r.me span{color:var(--yel);font-weight:700}
+.bars .r.me b{font-weight:300}
+.loc{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.loc span{border:1.5px solid var(--cream);border-radius:2rem;padding:.35rem .8rem;font-size:.85rem}
+
+/* contratos */
+.con{background:var(--yel);color:var(--blue)}
+.con .kick{color:var(--bord)}
+.con h2{font-weight:300;font-size:clamp(2rem,min(4.2vw,7vh),4.6rem);line-height:.98;letter-spacing:-.05em;max-width:24ch;margin:.8rem 0 clamp(1rem,3vh,2rem)}
+.con h2 em{font-style:normal;color:var(--bord)}
+.dumb{display:grid;gap:clamp(1rem,2.6vh,1.6rem)}
+.dumb .r{display:grid;grid-template-columns:13rem 1fr;gap:1.4rem;align-items:center}
+.dumb .r>span{font-size:1.05rem;line-height:1.2;font-weight:700}
+.dumb .ax{position:relative;height:3rem}
+.dumb .ax::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(42,75,155,.25)}
+.dumb .ln{position:absolute;top:50%;height:6px;margin-top:-3px;background:var(--bord);left:var(--a);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1) .3s}
+.dumb .ln.dn{left:var(--b)}
+.in .dumb .ln{width:var(--wd)}
+.dumb .pt{position:absolute;top:50%;width:1.7rem;height:1.7rem;margin:-.85rem 0 0 -.85rem;border-radius:50%}
+.dumb .p0{background:var(--yel);border:3px solid var(--blue);left:var(--a)}
+.dumb .p1{background:var(--bord);left:var(--b)}
+.dumb .pt em{position:absolute;top:-1.5rem;left:50%;transform:translateX(-50%);font-style:normal;font-size:1.1rem;font-weight:700}
+.dumb .p0 em{color:var(--blue)}.dumb .p1 em{color:var(--bord)}
+.dumb .tk{display:flex;justify-content:space-between;margin-left:14.4rem;font-size:.72rem;opacity:.7;margin-top:-.8rem}
+.leg{display:flex;gap:1.6rem;margin:1rem 0 0;font-size:.85rem}
+.leg span::before{content:"";display:inline-block;width:.9rem;height:.9rem;border-radius:50%;margin-right:.5rem;vertical-align:-.12rem}
+.leg .a::before{background:var(--yel);border:3px solid var(--blue)}.leg .b::before{background:var(--bord)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);margin-top:clamp(1.4rem,4.5vh,3rem)}
+.trio div{border-top:2px solid var(--blue);padding-top:.9rem}
+.trio .num{font-size:clamp(2.4rem,min(5.4vw,10vh),5.6rem);color:var(--bord);display:block;margin-bottom:.6rem}
+.trio p{font-size:.95rem;line-height:1.3;max-width:24ch}
+.note{margin-top:clamp(.8rem,2vh,1.6rem);font-size:.8rem;opacity:.8}
+
+/* ingreso */
+.ing{background:var(--bord);color:var(--cream)}
+.ing .kick{color:var(--pink)}
+.ing h2{font-weight:300;font-size:clamp(2rem,min(4.2vw,6.6vh),4.4rem);line-height:.98;letter-spacing:-.05em;max-width:24ch;margin:.8rem 0 clamp(.6rem,1.6vh,1.2rem)}
+.ing .big{font-size:clamp(4rem,min(16vw,19vh),14rem);color:var(--pink);display:flex;align-items:flex-start}
+.ing .big small{font-size:.35em;margin-top:.15em;letter-spacing:-.03em}
+.sal{margin:clamp(.8rem,2vh,1.4rem) 0 .6rem;height:clamp(2.4rem,7vh,4.2rem);display:flex;border:2px solid var(--cream)}
+.sal i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.sal .a{background:var(--pink)}
+.in .sal .a{width:53%}
+.sal-l{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:clamp(1rem,3.5vh,2.2rem)}
+.sal-l b{color:var(--pink)}
+.ing .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:start}
+.ppl{display:flex;gap:.4rem;margin:.6rem 0 .4rem}
+.ppl svg{width:clamp(1.4rem,min(3vw,4.6vh),2.4rem);height:auto}
+.ppl .on{fill:var(--pink);stroke:var(--pink)}
+.ppl .off{fill:none;stroke:var(--cream);opacity:.5}
+.ppl svg{stroke-width:1.4}
+.st{font-size:clamp(.92rem,2.1vh,1.05rem);line-height:1.32;max-width:34ch}
+.st b{font-weight:300;font-size:clamp(2rem,min(3.6vw,6vh),3.4rem);letter-spacing:-.05em;display:block;color:var(--pink);line-height:1;margin-bottom:.3rem}
+.ing .cols .st+.st{margin-top:1.4rem}
+.coins{display:flex;gap:.5rem;margin:.8rem 0 .6rem}
+.coins i{width:clamp(1.5rem,3vw,2.4rem);aspect-ratio:1;border-radius:50%;border:2px solid var(--cream);opacity:.55}
+.coins i.on{background:var(--pink);border-color:var(--pink);opacity:1}
+
+/* cierre */
+.fin{background:var(--blue);color:var(--cream)}
+.fin .kick{color:var(--pink)}
+.fin h2{font-weight:300;font-size:clamp(2rem,min(4.4vw,7vh),4.8rem);line-height:.98;letter-spacing:-.05em;max-width:22ch;margin:.8rem 0 clamp(.8rem,2.4vh,1.6rem)}
+.fin .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:start}
+.fin .keys{display:flex;gap:clamp(.5rem,1.4vw,1.2rem);margin:0 0 1rem}
+.fin .keys svg{width:clamp(2.4rem,min(6vw,9vh),5rem)}
+.fin .keys svg{--hf:none;--hs:var(--cream);--df:var(--cream);--ho:.5}
+.fin .keys svg.on{--hf:var(--pink);--hs:var(--pink);--df:var(--blue);--ho:1}
+.fin .big{font-size:clamp(3.2rem,min(10vw,14vh),9rem);color:var(--pink)}
+.fin p{font-size:clamp(.95rem,2.2vh,1.1rem);line-height:1.4;max-width:36ch;margin-top:.7rem}
+.nosab{background:var(--cream);color:var(--blue);padding:1.2rem 1.5rem;margin-top:1rem}
+.nosab b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem;color:var(--bord)}
+.nosab p{color:var(--ink);font-size:1rem;margin:0}
+.stats3{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem 1.6rem;margin-top:clamp(1rem,3vh,2rem)}
+.stats3 div{border-top:2px solid var(--pink);padding-top:.7rem}
+.stats3 b{display:block;font-weight:300;font-size:clamp(2.2rem,4vw,3.6rem);letter-spacing:-.05em;color:var(--pink);line-height:1}
+.stats3 span{font-size:.9rem;line-height:1.3}
+
+/* fuentes */
+.src{background:var(--cream);padding:clamp(3rem,6vw,5rem) var(--pad)}
+.src h2{font-weight:300;font-size:2.2rem;letter-spacing:-.04em;color:var(--blue);margin-bottom:1.4rem}
+.src ol{margin:0;padding-left:1.2rem;display:grid;gap:.7rem;font-size:.9rem;line-height:1.4;max-width:62rem}
+.src .upd{margin-top:1.4rem;font-size:.85rem}
+.src a.b{display:inline-block;margin-top:1.4rem;color:var(--blue)}
+
+
+/* animaciones */
+.prog{position:fixed;top:0;left:0;right:0;height:4px;background:var(--bord);transform-origin:left;transform:scaleX(var(--p,0));z-index:20}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(112%);transition:transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*60ms + .1s)}
+.in .w>span{transform:none}
+.houses svg,.keys svg{opacity:0}
+.in .houses svg,.in .keys svg{animation:pop .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*.14s + .6s)}
+.in .houses svg.on,.in .keys svg.on{animation:pop .75s cubic-bezier(.3,1.5,.5,1) both .6s,pulse 2.8s ease-in-out 2s infinite}
+@keyframes pop{from{opacity:0;transform:translateY(-34px) scale(.75)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.ppl svg{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,fill .5s;transition-delay:calc(var(--i)*90ms + .3s)}
+.in .ppl svg{opacity:1;transform:none}
+.ppl svg.on{fill:transparent}
+.in .ppl svg.on{fill:var(--pink)}
+.coins i{transform:scale(.3);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s,background .4s;transition-delay:calc(var(--i)*110ms + .3s)}
+.in .coins i{transform:none;opacity:.55}
+.in .coins i.on{opacity:1}
+.hero .big span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero .big span:last-child{animation-delay:.25s}
+@keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.photo{will-change:transform}
+.sal .a{background-image:repeating-linear-gradient(135deg,rgba(104,15,57,.16) 0 .6rem,transparent .6rem 1.2rem);background-size:200% 100%}
+.in .sal .a{animation:slide 5s linear infinite}
+@keyframes slide{to{background-position:-3.4rem 0}}
+.dumb .pt{transition:transform .5s}
+.in .dumb .p1{animation:beat 2.4s ease-in-out 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.nosab{transform-origin:left;}
+@media(prefers-reduced-motion:reduce){
+ .houses svg,.keys svg,.ppl svg,.coins i{opacity:1;transform:none;animation:none!important}
+ .coins i:not(.on){opacity:.55}
+ .ppl svg.on{fill:var(--pink)}
+ .w>span{transform:none;transition:none}
+ .hero .big span{animation:none}
+}
+@media(max-width:900px){.sec{min-height:0}}
+
+/* portada nueva: el problema en tres frases */
+.hero{display:flex;flex-direction:column;justify-content:center;background:var(--pink)}
+.hero h1{font-weight:300;font-size:clamp(1.9rem,min(4vw,6.6vh),4rem);line-height:1;letter-spacing:-.05em;color:var(--blue);margin:.6rem 0 clamp(1.2rem,4vh,2.6rem)}
+.hero h1 em{font-style:normal;color:var(--bord)}
+.hcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.6vw,2.6rem)}
+.hc{border-top:3px solid var(--blue);padding-top:clamp(.7rem,1.8vh,1.2rem)}
+.hc h2{font-weight:300;font-size:clamp(1.7rem,min(3.1vw,6vh),3.2rem);line-height:1;letter-spacing:-.045em;color:var(--blue);margin:0 0 clamp(.8rem,2.4vh,1.6rem);min-height:2em}
+.hc h2 em{font-style:normal;color:var(--bord)}
+.hc p{font-size:clamp(.9rem,2vh,1.05rem);line-height:1.3;margin-top:.5rem;max-width:26ch;color:var(--ink)}
+.mb{display:grid;grid-template-columns:2.6rem 1fr 3.4rem;gap:.7rem;align-items:center;margin-bottom:.5rem;font-size:.85rem}
+.mb .t{height:clamp(1.4rem,4vh,2.2rem);background:rgba(42,75,155,.12)}
+.mb .t i{display:block;height:100%;width:0;background:var(--lila);transition:width 1.5s cubic-bezier(.2,.7,.2,1) .8s}
+.mb.now .t i,.mb.big .t i{background:var(--bord)}
+.in .mb .t i{width:var(--w)}
+.mb b{font-weight:300;font-size:clamp(1.4rem,3.2vh,2rem);letter-spacing:-.04em;text-align:right;color:var(--blue)}
+.mb.now b,.mb.big b{color:var(--bord)}
+.mb.big{display:flex;gap:.8rem;align-items:center}.mb.big .t{flex:1}
+.mb.big .t{height:clamp(2.4rem,7vh,4rem)}
+.mb.big .t i.st{background-image:repeating-linear-gradient(135deg,rgba(253,249,236,.28) 0 .6rem,transparent .6rem 1.2rem);background-color:var(--bord)}
+.in .mb.big .t i.st{animation:slide 5s linear infinite}
+.mb.big b{font-size:clamp(1.8rem,4.6vh,2.8rem)}
+.hfoot{display:flex;align-items:center;gap:1.2rem;margin-top:clamp(1.2rem,4vh,2.4rem)}
+.hfoot .houses{margin:0}
+.hfoot .houses svg{width:clamp(1.8rem,4.2vh,2.8rem)}
+.hfoot p{font-size:clamp(.9rem,2vh,1.05rem);line-height:1.3;max-width:50ch}
+.hfoot p b{color:var(--bord)}
+/* banda con foto */
+.band{position:relative;margin:0;height:min(58vh,32rem);overflow:hidden;background:var(--bord)}
+.band img{display:block;width:100%;height:100%;object-fit:cover;filter:url(#duo)}
+.band .def{position:absolute;left:var(--pad);bottom:clamp(1.2rem,4vh,2.4rem);max-width:30rem;margin:0}
+.band figcaption{position:absolute;right:var(--pad);bottom:.7rem;font-size:.7rem;color:var(--cream);text-shadow:0 0 6px rgba(104,15,57,.9)}
+@media(max-width:900px){.hcols{grid-template-columns:1fr}.hc h2{min-height:0}.band{height:46vh}.band .def{left:1rem;right:1rem;max-width:none}}
+
+/* portada: foto y mensaje principal */
+.hero{padding:0;position:relative;display:block;min-height:100svh;background:var(--bord);color:var(--cream);overflow:hidden}
+.hphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#duo);transform:scale(1.08)}
+.in .hphoto{animation:kb 16s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hshade{position:absolute;inset:0;background:linear-gradient(to top,rgba(104,15,57,.92) 0%,rgba(104,15,57,.55) 42%,rgba(104,15,57,.12) 100%)}
+.hcopy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(3.5rem,11vh,7rem);max-width:68rem}
+.hk{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:clamp(.8rem,2.4vh,1.4rem)}
+.hero h1{font-weight:300;font-size:clamp(2.3rem,min(6.2vw,11.5vh),6.6rem);line-height:.96;letter-spacing:-.05em;color:var(--cream);margin:0}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hl{margin-top:clamp(.9rem,2.6vh,1.6rem);font-size:clamp(1rem,min(1.6vw,2.8vh),1.5rem);font-weight:300;color:var(--pink)}
+.hcue{position:absolute;right:var(--pad);bottom:clamp(3.5rem,11vh,7rem);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--cream);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.hcap{position:absolute;left:var(--pad);bottom:.8rem;font-size:.68rem;color:var(--cream);opacity:.75}
+.top img{filter:brightness(0) invert(1)}
+body.past .top img{filter:brightness(0) saturate(100%) invert(26%) sepia(60%) saturate(2200%) hue-rotate(205deg)}
+@media(prefers-reduced-motion:reduce){.hphoto,.in .hphoto{animation:none;transform:none}.hcue{animation:none}}
+@media(max-width:900px){.hcue{display:none}}
+@media(max-width:900px){
+ .hero,.win .grid2,.cmp .grid2,.ing .cols,.fin .row{grid-template-columns:1fr}
+ .photo{max-width:24rem;margin:2rem 0 0}
+ .trio{grid-template-columns:1fr}
+ .bars .r{grid-template-columns:1fr 3.4rem;grid-template-areas:"l v" "t t"}
+ .bars .r span{grid-area:l}.bars .r b{grid-area:v}.bars .t{grid-area:t}
+ .dumb .r{grid-template-columns:1fr}.dumb .tk{margin-left:0}
+ .wg{grid-template-columns:repeat(23,1fr)}
+}
+</style>
 </head>
-<body class="e-ciu">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<defs><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".165 .992"/><feFuncG type="table" tableValues=".294 .976"/><feFuncB type="table" tableValues=".608 .925"/></feComponentTransfer></filter><symbol id="per" viewBox="0 0 20 40"><circle cx="10" cy="6.5" r="5.5"/><path d="M4 15h12a3 3 0 0 1 3 3v10h-3.5v10.5h-4v-10h-3v10h-4v-10.5H1v-10a3 3 0 0 1 3-3z"/></symbol></defs>
+<defs>
+<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".408 .992"/><feFuncG type="table" tableValues=".059 .976"/><feFuncB type="table" tableValues=".224 .925"/></feComponentTransfer></filter>
+<symbol id="casa" viewBox="0 0 48 52"><path style="fill:var(--hf,none);stroke:var(--hs,currentColor);stroke-width:2.2;stroke-linejoin:round;opacity:var(--ho,1)" d="M4 24 24 6l20 18v24H4z"/><rect style="fill:var(--df,currentColor);opacity:var(--ho,1)" x="19" y="30" width="10" height="18"/></symbol>
+<symbol id="per" viewBox="0 0 20 40"><circle cx="10" cy="6.5" r="5.5"/><path d="M4 15h12a3 3 0 0 1 3 3v10h-3.5v10.5h-4v-10h-3v10h-4v-10.5H1v-10a3 3 0 0 1 3-3z"/></symbol>
+</defs>
 </svg>
 
-<header class="pbar">
-<a href="../../index.html" aria-label="Idear Ciudad, inicio"><img class="mark" src="../../assets/isotipo.svg" alt=""></a>
-<nav class="links" aria-label="Principal"><a href="../../index.html#problemas">Todos los problemas</a><a href="../../index.html#mapa-problemas">Mapa</a><a href="../../index.html#participa">Participá</a></nav>
-</header>
-
-<nav class="prog" aria-label="Las cinco ideas">
-<a href="#i1"><em>Cuántos son</em><i></i></a>
-<a href="#i2"><em>Dónde viven</em><i></i></a>
-<a href="#i3"><em>Contratos</em><i></i></a>
-<a href="#i4"><em>Ingresos</em><i></i></a>
-<a href="#i5"><em>Sin salida</em><i></i></a>
-</nav>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="top"><a href="../../index.html" aria-label="Idear Ciudad, inicio"><img src="../../assets/isotipo.svg" alt=""></a><span class="lab">Problema 06 · Derecho a la ciudad</span></header>
 
 <main>
-<section class="p-hero" id="inicio">
+<section class="sec hero in" id="inicio">
+<img class="hphoto" src="../../assets/foto-inquilinos.jpg" alt="Vista de la ciudad de San Martín con edificios y comercios">
+<div class="hshade"></div>
+<div class="hcopy">
+<span class="hk">Desprotección de los hogares inquilinos</span>
+<h1>Los contratos <em>se acortan</em>, los aumentos <em>se aceleran</em> y el alquiler <em>se come el ingreso</em>.</h1>
+<p class="hl">Casi 1 de cada 4 hogares de San Martín alquila.</p>
+</div>
+<span class="hcue" aria-hidden="true">Bajá ↓</span>
+<span class="hcap">Vista de San Martín. Foto: Just a Man, Wikimedia Commons, CC BY 4.0.</span>
+</section>
+
+
+<div class="tick" aria-hidden="true"><div>
+<span>23,9% de los hogares alquila</span><span>52% de los contratos dura dos años</span><span>46% de aumentos trimestrales</span><span>53% del ingreso se va en el alquiler</span><span>59% pidió dinero prestado</span>
+<span>23,9% de los hogares alquila</span><span>52% de los contratos dura dos años</span><span>46% de aumentos trimestrales</span><span>53% del ingreso se va en el alquiler</span><span>59% pidió dinero prestado</span>
+</div></div>
+
+
+<section class="sec win" id="i1">
+<div class="wrap grid2">
 <div>
-<span class="chip">Problema 06 · Derecho a la ciudad</span>
-<h1 class="hd">Desprotección de los <span class="ac">hogares inquilinos</span></h1>
-<p class="sum">Casi uno de cada cuatro hogares de San Martín alquila, mucho más que en el conurbano. Los contratos se acortan, los aumentos se aceleran y el alquiler absorbe buena parte del ingreso.</p>
-<a class="cue" href="#i1">Cinco ideas para entenderlo ↓</a>
+<span class="kick rv">Idea 1 de 5 · Cuántos son</span>
+<h2 class="rv" style="--d:.1s">En San Martín alquilan <em>casi 39 mil</em> hogares.</h2>
+<p class="rv" style="--d:.2s">Un hogar inquilino es el que alquila la vivienda en la que vive. Son 38.613 sobre 161.480 hogares, el <b>23,9%</b>, bastante más que el 13,2% del conurbano.</p>
+<div class="num fig rv" style="--d:.3s">23,9%</div>
+<p class="rv" style="--d:.35s">de los hogares alquila su vivienda.</p>
 </div>
-<div class="p-side">
-<figure class="p-photo"><img src="../../assets/foto-inquilinos.jpg" alt="Vista de la ciudad de San Martín con edificios y comercios" loading="eager"><figcaption>Vista de San Martín. Foto: Just a Man, Wikimedia Commons, CC BY 4.0.</figcaption></figure>
-<div class="p-def">
-<h3>Qué es un hogar inquilino</h3>
-<p>El que alquila la vivienda en la que vive. Su situación depende del mercado y de las reglas que protegen el contrato, el precio y la permanencia.</p>
+<div class="rv" style="--d:.2s">
+<div class="facade"><div class="wg" id="wg" role="img" aria-label="161 ventanas: 39 encendidas, una por cada mil hogares inquilinos"></div></div>
+<div class="fnote"><span class="y">Hogares que alquilan (cada ventana, unos 1.000)</span><span>Resto de los hogares</span></div>
 </div>
 </div>
 </section>
 
-<section class="screen dark" id="i1">
-<div class="in-w">
-<div class="idea">
-<span class="n rv">Idea 1 de 5</span>
-<h2 class="hd rv" style="--d:.1s">En San Martín alquilan casi 39 mil hogares: casi uno de cada cuatro.</h2>
-<p class="sust rv" style="--d:0.2s">El <b>23,9%</b> de los hogares alquila su vivienda, bastante más que en el conurbano. Son 38.613 hogares sobre 161.480.</p>
+<section class="sec cmp" id="i2">
+<div class="wrap grid2">
+<div>
+<span class="kick rv">Idea 2 de 5 · Dónde viven</span>
+<h2 class="rv" style="--d:.1s">San Martín alquila más que el conurbano, y casi la mitad vive en cinco localidades.</h2>
+<p class="rv" style="--d:.2s">Con 5.391 hogares inquilinos, San Martín centro encabeza. Pero el peso es mayor en Ciudad del Libertador, donde llega al 36,8%.</p>
+<div class="loc rv" style="--d:.3s"><span>San Martín 5.391</span><span>Villa Ballester 4.763</span><span>Ciudad Jardín 3.713</span><span>Villa Maipú 2.530</span><span>Necochea 2.238</span></div>
 </div>
-<div class="viz">
-<div class="pg rv" style="--n:4;--d:.1s"><div data-chart="pict" data-total="4" data-on="1"></div><p class="pg-l"><b>1 de 4</b> hogares de San Martín alquila (23,9%)</p></div>
-<div class="chart rv" style="--d:.2s"><h3 class="chart-t">Hogares que alquilan, en %</h3>
-<div data-chart="hb" data-dec="1" data-unit="%" data-items='[["San Martín",23.9,1],["Ciudad de Buenos Aires",36.8],["Región Metropolitana",19.5],["Argentina",17.4],["Conurbano (24 partidos)",13.2]]'></div>
-<p class="mp-note">Censo 2022. La Región Metropolitana suma la Ciudad y el conurbano.</p></div>
+<div class="bars rv" style="--d:.2s" role="list">
+<div class="r me" role="listitem"><span>San Martín</span><div class="t"><i style="--w:64.9%"></i></div><b>23,9%</b></div>
+<div class="r" role="listitem"><span>Ciudad de Buenos Aires</span><div class="t"><i style="--w:100%"></i></div><b>36,8%</b></div>
+<div class="r" role="listitem"><span>Región Metropolitana</span><div class="t"><i style="--w:53%"></i></div><b>19,5%</b></div>
+<div class="r" role="listitem"><span>Argentina</span><div class="t"><i style="--w:47.3%"></i></div><b>17,4%</b></div>
+<div class="r" role="listitem"><span>Conurbano (24 partidos)</span><div class="t"><i style="--w:35.9%"></i></div><b>13,2%</b></div>
 </div>
 </div>
-<p class="refs">Fuente: <a href="#f1">1</a>.</p>
 </section>
 
-<section class="screen soft" id="i2">
-<div class="in-w flip">
-<div class="viz">
-<div class="chart rv" style="--d:.2s"><h3 class="chart-t">Hogares inquilinos por localidad</h3>
-<div data-chart="hb" data-dec="0" data-unit="" data-items='[["San Martín",5391,1],["Villa Ballester",4763],["Ciudad Jardín El Libertador",3713],["Villa Maipú",2530],["Villa Gral. Eugenio Necochea",2238]]'></div>
-<p class="mp-note">Porcentajes más altos de hogares que alquilan: Ciudad del Libertador 36,8%, Villa Yapeyú 29,9%, Villa Chacabuco 29,5%, Villa Ballester 28,8%.</p></div>
+<section class="sec con" id="i3">
+<div class="wrap">
+<span class="kick rv">Idea 3 de 5 · Contratos</span>
+<h2 class="rv" style="--d:.1s">Los contratos se acortan y los aumentos <em>se aceleran</em>.</h2>
+<div class="dumb rv" style="--d:.2s">
+<div class="r"><span>Contratos de tres años</span><div class="ax"><i class="ln dn" style="--a:60%;--b:14%;--wd:46%"></i><span class="pt p0" style="--a:60%"><em>30%</em></span><span class="pt p1" style="--b:14%"><em>7%</em></span></div></div>
+<div class="r"><span>Aumentos trimestrales</span><div class="ax"><i class="ln" style="--a:46%;--b:92%;--wd:46%"></i><span class="pt p0" style="--a:46%"><em>23%</em></span><span class="pt p1" style="--b:92%"><em>46%</em></span></div></div>
+<div class="r"><span>Aumentos anuales</span><div class="ax"><i class="ln dn" style="--a:34%;--b:4%;--wd:30%"></i><span class="pt p0" style="--a:34%"><em>17%</em></span><span class="pt p1" style="--b:4%"><em>2%</em></span></div></div>
+<div class="tk"><span>0%</span><span>25%</span><span>50%</span></div>
 </div>
-<div class="idea">
-<span class="n rv">Idea 2 de 5</span>
-<h2 class="hd rv" style="--d:.1s">Casi la mitad de los hogares inquilinos vive en cinco localidades.</h2>
-<p class="sust rv" style="--d:0.2s">Son San Martín, Villa Ballester, Ciudad Jardín El Libertador, Villa Maipú y Villa Gral. Eugenio Necochea. El alquiler pesa más en otras: en Ciudad del Libertador llega al <b>36,8%</b>.</p>
+<p class="leg"><span class="a">2024</span><span class="b">2026</span></p>
+<div class="trio rv" style="--d:.3s">
+<div><span class="num">52%</span><p>de los contratos dura dos años.</p></div>
+<div><span class="num">30%</span><p>de los hogares no tiene contrato escrito, contra 22% en 2025.</p></div>
+<div><span class="num">46%</span><p>paga el alquiler en efectivo.</p></div>
 </div>
+<p class="note">Datos de la Encuesta Inquilina 2026, que releva el AMBA, no solo San Martín.</p>
 </div>
-<p class="refs">Fuente: <a href="#f1">1</a>.</p>
 </section>
 
-<section class="screen dark" id="i3">
-<div class="in-w">
-<div class="idea">
-<span class="n rv">Idea 3 de 5</span>
-<h2 class="hd rv" style="--d:.1s">Los contratos se acortan y los aumentos se aceleran.</h2>
-<p class="sust rv" style="--d:0.2s">La mitad de los contratos (<b>52%</b>) dura dos años, y los de tres años pasaron del 30% al 7%. Los aumentos trimestrales subieron del 23% al 46%.</p>
-<p class="sust rv" style="--d:0.3s">El 30% de los hogares no tiene contrato escrito (22% en 2025).</p>
+<section class="sec ing" id="i4">
+<div class="wrap">
+<span class="kick rv">Idea 4 de 5 · Ingresos</span>
+<h2 class="rv" style="--d:.1s">El alquiler se come el ingreso y los hogares se endeudan.</h2>
+<div class="big num rv" style="--d:.15s">53<small>%</small></div>
+<div class="sal rv" style="--d:.2s" role="img" aria-label="53% del ingreso va al alquiler"><i class="a"></i></div>
+<div class="sal-l"><span><b>53%</b> del ingreso, en más de la mitad de los hogares</span><span>El resto, para todo lo demás</span></div>
+<div class="cols">
+<div>
+<div class="st rv"><b>5 de 10</b>hogares inquilinos gasta más de la mitad de sus ingresos en alquilar. Entre jubilados y pensionados, 7 de 10.</div>
+<div class="ppl rv" aria-hidden="true"><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="on" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg><svg class="off" viewBox="0 0 20 40"><use href="#per"/></svg></div>
 </div>
-<div class="viz">
-<div class="chart rv" style="--d:.2s"><h3 class="chart-t">Entre 2024 y 2026, en % de contratos</h3>
-<div data-chart="vb" data-dec="0" data-series='["2024","2026"]' data-items='[["Contratos de tres años",[30,7]],["Aumentos trimestrales",[23,46]],["Aumentos anuales",[17,2]]]'></div>
-<p class="mp-note">Es una encuesta del AMBA, no solo de San Martín.</p></div>
+<div>
+<div class="st rv"><b>59%</b>pidió dinero prestado para pagar el alquiler, contra 37% en 2025. Y el 31% se atrasó en gastos corrientes.</div>
+<div class="coins rv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="st rv" style="margin-top:1rem"><b>10%</b>de los hogares puede ahorrar.</div>
 </div>
 </div>
-<p class="refs">Fuente: <a href="#f2">2</a>.</p>
+<p class="note" style="color:var(--cream);opacity:.8">Además, el 83% de quienes alquilaron por inmobiliaria pagó comisión. En la Ciudad, donde está prohibido cobrarla a los inquilinos, el 76%. Encuesta del AMBA.</p>
+</div>
 </section>
 
-<section class="screen" id="i4">
-<div class="in-w flip">
-<div class="viz">
-<div class="pg wide rv" style="--n:10;--d:.1s"><div data-chart="pict" data-total="10" data-on="5"></div><p class="pg-l"><b>5 de 10</b> hogares inquilinos gasta más de la mitad del ingreso en alquilar</p></div>
-<div class="chart rv" style="--d:.2s"><h3 class="chart-t">En % de hogares inquilinos</h3>
-<div data-chart="vb" data-dec="0" data-series='["Año anterior","2026"]' data-items='[["Más de la mitad del ingreso (2024)",[38,53]],["Pidió dinero prestado (2025)",[37,59]],["Atrasado con pagos (2025)",[16,31]]]'></div>
-<p class="mp-note">Solo el 10% de los hogares tiene capacidad de ahorro.</p></div>
+<section class="sec fin" id="i5">
+<div class="wrap">
+<span class="kick rv">Idea 5 de 5 · Sin salida</span>
+<h2 class="rv" style="--d:.1s">Quienes alquilan no tienen salida por la compra.</h2>
+<div class="row">
+<div>
+<div class="keys rv" style="--d:.15s" aria-hidden="true"><svg class="on" viewBox="0 0 48 52"><use href="#casa"/></svg><svg viewBox="0 0 48 52"><use href="#casa"/></svg><svg viewBox="0 0 48 52"><use href="#casa"/></svg><svg viewBox="0 0 48 52"><use href="#casa"/></svg><svg viewBox="0 0 48 52"><use href="#casa"/></svg></div>
+<div class="big num rv" style="--d:.2s">1 de 5</div>
+<p class="rv" style="--d:.25s">habitantes del distrito podría acceder a un crédito hipotecario (UVA).</p>
+<div class="stats3 rv" style="--d:.3s"><div><b>52%</b><span>cree que seguirá alquilando dentro de cinco años</span></div><div><b>20%</b><span>espera comprar una propiedad</span></div><div><b>15%</b><span>se mudó tres o más veces en cinco años</span></div><div><b>92%</b><span>tuvo dificultades para acceder a un alquiler</span></div></div>
 </div>
-<div class="idea">
-<span class="n rv">Idea 4 de 5</span>
-<h2 class="hd rv" style="--d:.1s">El alquiler se come el ingreso y los hogares se endeudan.</h2>
-<p class="sust rv" style="--d:0.2s">El <b>53%</b> destina más de la mitad de sus ingresos al alquiler. Entre jubilados y pensionados, el 74%.</p>
-<p class="sust rv" style="--d:0.3s">Además, el 83% de quienes alquilaron por inmobiliaria pagó comisión. En la Ciudad, donde está prohibido cobrarlas a los inquilinos, el 76%.</p>
+<div class="rv" style="--d:.3s">
+<p style="margin-top:0">El 74% de la oferta formal está en San Martín y Villa Ballester. En los avisos relevados, un monoambiente cuesta $12.535 por m² y una casa de cinco ambientes o más, $9.037. El alquiler promedio es de $744.667.</p>
+<div class="nosab"><b>Qué no sabemos</b><p>No encontramos datos de San Martín sobre contratos, desalojos o comisiones. La encuesta es del AMBA y los 513 avisos relevados son una foto sin fecha informada.</p></div>
 </div>
 </div>
-<p class="refs">Fuente: <a href="#f2">2</a>. Encuesta del AMBA.</p>
+</div>
 </section>
 
-<section class="screen acc" id="i5">
-<div class="in-w flip">
-<div class="viz">
-<ul class="facts big rv" style="--d:.15s">
-<li><b>1 de 5</b><span>habitantes del distrito podría acceder a un crédito hipotecario (UVA)</span></li>
-<li><b>74%</b><span>de la oferta formal está en San Martín y Villa Ballester</span></li>
-<li><b>92%</b><span>tuvo dificultades para acceder a un alquiler</span></li>
-</ul>
-<div class="pg rv" style="--n:5;--d:.1s"><div data-chart="pict" data-total="5" data-on="1"></div><p class="pg-l"><b>1 de 5</b> espera comprar una propiedad</p></div>
-<p class="mp-note rv" style="--d:.3s">En los avisos de alquiler, un monoambiente cuesta $12.535 por m² y una casa de cinco ambientes o más, $9.037. El alquiler promedio es de $744.667.</p>
-</div>
-<div class="idea">
-<span class="n rv">Idea 5 de 5</span>
-<h2 class="hd rv" style="--d:.1s">Quienes alquilan no tienen salida por la compra.</h2>
-<p class="sust rv" style="--d:0.2s">El 52% cree que seguirá alquilando dentro de cinco años y solo el 20% espera comprar. El 15% se mudó tres o más veces en cinco años.</p>
-<p class="sust rv" style="--d:0.3s"><b>Qué no sabemos:</b> no encontramos datos de San Martín sobre contratos, desalojos o comisiones. La encuesta es del AMBA y los avisos relevados (513) son una foto sin fecha informada.</p>
-</div>
-</div>
-<p class="refs">Fuentes: <a href="#f2">2</a>, <a href="#f3">3</a>, <a href="#f4">4</a>.</p>
-</section>
-
-<section class="p-src" aria-label="Fuentes">
+<section class="src" aria-label="Fuentes">
 <h2>De dónde salen los datos</h2>
 <ol>
-<li id="f1">INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, según el documento «Cifras de la inquilinización de San Martín» del equipo de Idear Ciudad.</li>
-<li id="f2"><i>Encuesta Inquilina 2026. Alquilar en el AMBA a tres años de la desregulación de los alquileres.</i> Informe elaborado con CELS, ACIJ, IDAES, IEALC y CONICET (según la portada). Los datos son del AMBA, no de San Martín.</li>
-<li id="f3">Informe de hallazgos del mercado de alquileres: 513 avisos de Zonaprop y Argenprop en el partido (proyecto zonaprop-bot). Sin fecha de relevamiento informada; puede haber avisos duplicados y el 38% de los puntos está geolocalizado de forma aproximada.</li>
-<li id="f4">Centro de Estudios Económicos Urbanos (UNSAM), en «Reconversión del tejido industrial en San Martín», Observatorio de Suelo de la Provincia de Buenos Aires, febrero de 2024.</li>
+<li>INDEC, Censo Nacional de Población, Hogares y Viviendas 2022, según el documento «Cifras de la inquilinización de San Martín» del equipo de Idear Ciudad.</li>
+<li><i>Encuesta Inquilina 2026. Alquilar en el AMBA a tres años de la desregulación de los alquileres.</i> Informe elaborado con CELS, ACIJ, IDAES, IEALC y CONICET (según la portada). Los datos son del AMBA.</li>
+<li>Informe de hallazgos del mercado de alquileres: 513 avisos de Zonaprop y Argenprop en el partido. Sin fecha de relevamiento informada.</li>
+<li>Centro de Estudios Económicos Urbanos (UNSAM), en «Reconversión del tejido industrial en San Martín», Observatorio de Suelo de la Provincia de Buenos Aires, febrero de 2024.</li>
 </ol>
 <p class="upd">Datos del Censo 2022 y de la encuesta de 2026.</p>
-<a class="p-back" href="../../index.html#problemas">← Volver a los problemas</a>
+<a class="b" href="../../index.html#problemas">← Volver a los problemas</a>
 </section>
 </main>
-<footer><span>Idear Ciudad · San Martín</span><a href="https://www.instagram.com/idearciudad/">Instagram</a></footer>
-<script src="../../problema.js"></script>
+
+<script>
+(function(){
+var NS=document;
+var g=document.getElementById('wg');
+for(var k=0;k<161;k++){var i=document.createElement('i');i.style.setProperty('--k',k);if(k<38)i.className='l';else if(k===38)i.className='p';g.appendChild(i)}
+[].forEach.call(document.querySelectorAll('.ppl,.coins,.houses,.keys'),function(box){[].forEach.call(box.children,function(c,n){c.style.setProperty('--i',n)})});
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function words(node,c){[].slice.call(node.childNodes).forEach(function(n){
+ if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}
+  var o=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');o.style.setProperty('--i',c.i++);var s=document.createElement('span');s.textContent=p;o.appendChild(s);f.appendChild(o)});n.parentNode.replaceChild(f,n)}
+ else if(n.nodeType===1)words(n,c)})}
+if(!rm)[].forEach.call(document.querySelectorAll('.hero h1,.sec h2'),function(h){h.setAttribute('aria-label',h.textContent.trim());words(h,{i:0})});
+/* cifras que suben */
+var cnt=[].slice.call(document.querySelectorAll('.win .fig,.trio .num,.st b,.stats3 b,.ing .big span:first-child'));
+var targets=[];
+cnt.forEach(function(e){var m=e.textContent.trim().match(/^(\d+(?:,\d+)?)(%?)$/);if(!m)return;var dec=m[1].indexOf(',')>-1?1:0;targets.push({e:e,to:parseFloat(m[1].replace(',','.')),dec:dec,suf:m[2]});if(!rm)e.textContent='0'+(dec?',0':'')+m[2]});
+function run(t){if(rm)return;var t0=null;(function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1500,1),k=1-Math.pow(1-p,3),v=t.to*k;t.e.textContent=v.toFixed(t.dec).replace('.',',')+t.suf;if(p<1)requestAnimationFrame(f)})(performance.now())}
+var secs=[].slice.call(document.querySelectorAll('.sec'));
+if(!('IntersectionObserver' in window)||rm){secs.forEach(function(s){s.classList.add('in')})}
+else{var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');targets.forEach(function(t){if(e.target.contains(t.e))setTimeout(function(){run(t)},350)});o.unobserve(e.target)}})},{threshold:.25});secs.forEach(function(s){o.observe(s)})}
+/* barra de lectura y movimiento de la foto */
+var pr=document.getElementById('prog'),ph=document.querySelector('.photo'),tk=false;
+function fr(){tk=false;var y=window.pageYOffset,m=Math.max(1,document.documentElement.scrollHeight-innerHeight);pr.style.setProperty('--p',Math.min(1,y/m));document.body.classList.toggle('past',y>innerHeight*.8);if(ph&&!rm&&y<innerHeight*1.2)ph.style.transform='translate3d(0,'+(y*.12)+'px,0)'}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(fr)}},{passive:true});fr();
+})();
+</script>
 </body>
 </html>
