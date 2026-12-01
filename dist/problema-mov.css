@@ -1,0 +1,84 @@
+/* Movimiento extra de la página de seguridad (no afecta a otras páginas).
+   Recorrido pinchado, tira de noticias, palabras que suben, personas, cinta de cifras. */
+
+/* barra de avance de lectura */
+.sbar{position:fixed;top:4rem;left:0;right:0;height:3px;z-index:19;pointer-events:none}
+.sbar i{display:block;height:100%;background:var(--rose);transform-origin:left;transform:scaleX(var(--sp,0))}
+
+/* palabras que suben */
+.js .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.js .w>span{display:inline-block;transform:translateY(112%);transition:transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*55ms + .1s)}
+.js .in .w>span{transform:none}
+
+/* foto del encabezado: entra con zoom y se mueve al bajar */
+.p-photo .ph-w{overflow:hidden;will-change:transform}
+.p-photo .ph-w img{transform:scale(1.14)}
+.in .p-photo .ph-w img{animation:zoomIn 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoomIn{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+
+/* recorridos pinchados: el contenido queda fijo mientras se baja */
+.track{position:relative;height:calc(var(--len,3)*100svh)}
+#t1{--len:3.6}
+#t2{--len:2.2}
+.stick{position:sticky;top:0;height:100svh;min-height:0!important;overflow:hidden}
+.nopin .track{height:auto}
+.nopin .stick{position:relative;height:auto;min-height:100svh!important;overflow:visible}
+
+/* idea 1: una persona por homicidio, un punto por hecho grave */
+.live .fig.sm{font-size:clamp(4.5rem,9vw,8.5rem);margin:0 0 .5rem}
+.live .fig-l{margin:0 0 .5rem}
+.live [data-live="mes"]{text-transform:lowercase}
+.mes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.4rem,1.2vw,1.2rem);align-items:end;margin:1rem 0 1.2rem}
+.mcol{display:flex;flex-direction:column;align-items:center;min-width:0}
+.mh{display:grid;grid-template-columns:repeat(2,minmax(0,1.5rem));gap:.3rem .35rem;justify-content:center;align-content:end;min-height:16.6rem;width:100%}
+.mh svg{width:100%;height:auto;aspect-ratio:1/2;color:var(--cream);fill:transparent;stroke:currentColor;stroke-width:1.4;opacity:.28;transition:fill .25s,opacity .25s,transform .25s}
+.mh svg.on{fill:currentColor;opacity:1;transform:translateY(0)}
+.ml{margin:.6rem 0;font-size:.8rem;width:100%;text-align:center;border-top:1.5px solid var(--cream);padding-top:.45rem;opacity:.65;transition:opacity .3s}
+.mcol.cur .ml{opacity:1;font-weight:700}
+.mg{display:grid;grid-template-columns:repeat(3,.72rem);gap:.28rem;justify-content:center;align-content:start;min-height:5.8rem}
+.mg i{display:block;width:.72rem;height:.72rem;border-radius:50%;border:1.3px solid var(--pink);opacity:.35;transition:background .2s,opacity .2s}
+.mg i.on{background:var(--pink);opacity:1}
+
+/* tira de noticias */
+.news{background:var(--cream);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:clamp(1.2rem,2.6vw,2.6rem);padding:clamp(5rem,8vw,7rem) 0 2rem;border-top:1px solid var(--blue)}
+.news-h{padding:0 var(--pad)}
+.news-h .n{display:block;font-size:.85rem;color:var(--blue);margin-bottom:.8rem;letter-spacing:.02em}
+.news-h .nl{margin:0;font-weight:300;font-size:clamp(1.6rem,3vw,3rem);line-height:1.05;letter-spacing:-.04em;color:var(--blue)}
+.strip{display:flex;gap:clamp(1rem,2vw,2rem);padding:1.4rem var(--pad);width:max-content;will-change:transform}
+.clip{flex:0 0 clamp(17rem,25vw,24rem);display:flex;flex-direction:column;gap:.8rem;text-decoration:none;color:var(--ink);background:#fffef9;border:1.5px solid var(--blue);padding:0 0 1.1rem;min-height:15rem;transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.clip:nth-child(odd){--r:-1.2deg}
+.clip:nth-child(even){--r:1deg;margin-top:1.6rem}
+.clip:hover,.clip:focus-visible{transform:rotate(0) translateY(-6px)}
+.clip .bar{display:flex;align-items:center;gap:.3rem;padding:.55rem .8rem;border-bottom:1.5px solid var(--blue);background:var(--cream)}
+.clip .bar i{width:.55rem;height:.55rem;border-radius:50%;border:1.3px solid var(--blue);display:block}
+.clip .bar em{font-style:normal;margin-left:.6rem;font-size:.72rem;color:var(--blue)}
+.clip .src{padding:0 1rem;font-size:.75rem;color:var(--rose)}
+.clip strong{padding:0 1rem;font-weight:700;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.18;letter-spacing:-.02em;color:var(--blue)}
+.clip .go{padding:0 1rem;margin-top:auto;font-size:.8rem;color:var(--blue)}
+.news-n{padding:0 var(--pad);margin:0;font-size:.75rem;opacity:.8}
+.nopin .strip{width:auto;max-width:100%;overflow-x:auto;scroll-snap-type:x proximity}
+.nopin .clip{scroll-snap-align:start}
+
+/* cinta de cifras */
+.marq{overflow:hidden;background:var(--cream);color:var(--blue);border-top:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);padding:.9rem 0;white-space:nowrap}
+.mq{display:inline-flex;gap:3rem;animation:mq 42s linear infinite;font-weight:300;font-size:clamp(1.3rem,2.2vw,2rem);letter-spacing:-.03em}
+.mq span::after{content:"·";margin-left:3rem;opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* mapa: círculos que laten */
+.mp .pl{fill:none;stroke:var(--hi);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0}
+.in .mp .pl{animation:pl 3s ease-out infinite;animation-delay:calc(var(--k)*.4s + 1.4s)}
+@keyframes pl{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.6);opacity:0}}
+
+@media(max-width:600px){
+ .mh{grid-template-columns:repeat(2,1.05rem);gap:.25rem .2rem;min-height:12rem}
+ .mg{grid-template-columns:repeat(3,.5rem);gap:.2rem;min-height:4.2rem}
+ .mg i{width:.5rem;height:.5rem}
+ .ml{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .js .w>span{transform:none;transition:none}
+ .in .p-photo .ph-w img{animation:none;transform:scale(1.02)}
+ .mq{animation:none}
+ .in .mp .pl{animation:none}
+}
